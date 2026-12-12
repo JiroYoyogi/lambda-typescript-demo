@@ -1,0 +1,28 @@
+version: 0.2
+
+env:
+  shell: bash
+  variables:
+    APPLICATION_NAME: lambda-typescript-demo
+    DEPLOYMENT_GROUP_NAME: prod
+
+phases:
+  build:
+    commands:
+      - |
+        set -euo pipefail
+
+        DEPLOYMENT_ID=$(aws deploy create-deployment \
+          --application-name "$APPLICATION_NAME" \
+          --deployment-group-name "$DEPLOYMENT_GROUP_NAME" \
+          --revision file://revision.json \
+          --description "Deployment from CodePipeline" \
+          --query 'deploymentId' \
+          --output text)
+
+        echo "Deployment ID: $DEPLOYMENT_ID"
+
+        aws deploy wait deployment-successful \
+          --deployment-id "$DEPLOYMENT_ID"
+
+        echo "Deployment succeeded"

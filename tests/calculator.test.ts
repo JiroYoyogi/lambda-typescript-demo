@@ -21,7 +21,7 @@ describe("Lambda handler", () => {
 
     expect(result).toEqual({
       result: 30,
-      version: "v3",
+      version: "v4",
     });
   });
 });

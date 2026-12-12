@@ -11,8 +11,6 @@ phases:
     runtime-versions:
       nodejs: 26
     commands:
-      - node --version
-      - npm --version
       - npm ci
 
   pre_build:
@@ -23,9 +21,6 @@ phases:
   build:
     commands:
       - npm run package
-      
-  post_build:
-    commands:
       - bash scripts/publish.sh
 
 artifacts:
@@ -33,3 +28,4 @@ artifacts:
     - appspec.yaml
     - revision.json
     - dist/index.zip
+    - buildspec-deploy.yml

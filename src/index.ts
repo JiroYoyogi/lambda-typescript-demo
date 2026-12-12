@@ -15,6 +15,6 @@ export const handler = async (
 ): Promise<Result> => {
   return {
     result: add(event.a, event.b),
-    version: "v3",
+    version: "v4",
   };
 };
