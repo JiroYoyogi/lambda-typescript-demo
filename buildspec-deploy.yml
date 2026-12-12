@@ -7,22 +7,26 @@ env:
     DEPLOYMENT_GROUP_NAME: prod
 
 phases:
+  pre_build:
+    commands:
+      - aws --version
+      - pwd
+      - ls -la
+      - echo "$APPLICATION_NAME"
+      - echo "$DEPLOYMENT_GROUP_NAME"
+      - cat revision.json
+
   build:
     commands:
-      - |
-        set -euo pipefail
-
-        DEPLOYMENT_ID=$(aws deploy create-deployment \
-          --application-name "$APPLICATION_NAME" \
-          --deployment-group-name "$DEPLOYMENT_GROUP_NAME" \
-          --revision file://revision.json \
-          --description "Deployment from CodePipeline" \
-          --query 'deploymentId' \
-          --output text)
-
-        echo "Deployment ID: $DEPLOYMENT_ID"
-
-        aws deploy wait deployment-successful \
-          --deployment-id "$DEPLOYMENT_ID"
-
-        echo "Deployment succeeded"
+      - set -euo pipefail
+      - >
+        DEPLOYMENT_ID=$(aws deploy create-deployment
+        --application-name "$APPLICATION_NAME"
+        --deployment-group-name "$DEPLOYMENT_GROUP_NAME"
+        --revision file://revision.json
+        --description "Deployment from CodePipeline"
+        --query 'deploymentId'
+        --output text)
+      - echo "Deployment ID = $DEPLOYMENT_ID"
+      - aws deploy wait deployment-successful --deployment-id "$DEPLOYMENT_ID"
+      - echo "Deployment succeeded"
